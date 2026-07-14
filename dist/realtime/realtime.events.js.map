@@ -1,0 +1,1 @@
+{"version":3,"file":"realtime.events.js","sourceRoot":"","sources":["../../src/realtime/realtime.events.ts"],"names":[],"mappings":";;;AAAa,QAAA,kBAAkB,GAAG,WAAW,CAAC;AAEjC,QAAA,cAAc,GAAG;IAC5B,YAAY,EAAE,cAAc;IAC5B,cAAc,EAAE,gBAAgB;IAChC,YAAY,EAAE,cAAc;IAC5B,mBAAmB,EAAE,qBAAqB;CAClC,CAAC;AAEJ,MAAM,WAAW,GAAG,CAAC,SAAiB,EAAE,EAAE,CAAC,WAAW,SAAS,EAAE,CAAC;AAA5D,QAAA,WAAW,eAAiD"}

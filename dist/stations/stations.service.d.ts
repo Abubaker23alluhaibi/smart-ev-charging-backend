@@ -1,0 +1,33 @@
+import type { Cache } from 'cache-manager';
+import { Model, Types } from 'mongoose';
+import { StationDocument } from './schemas/station.schema';
+import { CreateStationDto } from './dto/create-station.dto';
+import { UpdateStationDto } from './dto/update-station.dto';
+import { NearbyStationsQueryDto } from './dto/nearby-stations.dto';
+import { ScheduleQueryDto, StationSchedule } from './dto/schedule-query.dto';
+import { ReservationDocument } from '../reservations/schemas/reservation.schema';
+import { JwtPayload } from '../auth/decorators/current-user.decorator';
+import { PaginatedResult } from '../common/dto/pagination.dto';
+import { RealtimeService } from '../realtime/realtime.service';
+export declare class StationsService {
+    private readonly stationModel;
+    private readonly reservationModel;
+    private readonly realtimeService;
+    private readonly cacheManager;
+    constructor(stationModel: Model<StationDocument>, reservationModel: Model<ReservationDocument>, realtimeService: RealtimeService, cacheManager: Cache);
+    create(dto: CreateStationDto, user: JwtPayload): Promise<StationDocument>;
+    findAll(user: JwtPayload, page?: number, limit?: number): Promise<PaginatedResult<StationDocument>>;
+    findById(id: string, user: JwtPayload): Promise<StationDocument>;
+    update(id: string, dto: UpdateStationDto, user: JwtPayload): Promise<StationDocument>;
+    softDelete(id: string, user: JwtPayload): Promise<StationDocument>;
+    findActiveById(stationId: string): Promise<StationDocument | null>;
+    findSocketInStation(station: StationDocument, socketId: string): import("./schemas/station.schema").Socket | undefined;
+    findAvailable(page?: number, limit?: number): Promise<PaginatedResult<StationDocument>>;
+    findNearby(query: NearbyStationsQueryDto, page?: number, limit?: number): Promise<PaginatedResult<StationDocument>>;
+    getSchedule(stationId: string, query: ScheduleQueryDto): Promise<StationSchedule>;
+    isManagedBy(stationId: string, managerUserId: string): Promise<boolean>;
+    findStationIdsByManager(managerUserId: string): Promise<Types.ObjectId[]>;
+    private resolveManagerId;
+    private buildScopeFilter;
+    private assertCanAccess;
+}
